@@ -1,6 +1,7 @@
 using UnityEngine;
 using Unity.Cinemachine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class PlayerBehaviour : MonoBehaviour
 {
@@ -15,6 +16,9 @@ public class PlayerBehaviour : MonoBehaviour
     public Transform orientation;
 
     Vector3 moveDirection;
+
+    [SerializeField] AudioClip horseSound;
+    [SerializeField] float volume = 1f;
 
     //jumping variables
     
@@ -32,6 +36,9 @@ public class PlayerBehaviour : MonoBehaviour
     public GameObject Bullet;
     public float BulletSpeed = 100f;
     private bool _isShooting;
+
+    public static float bulletAngle;
+    [SerializeField] Transform bulletOrigin;
 
     private GameBehaviour _gameManager;
 
@@ -121,13 +128,27 @@ void Start()
         //this is a shooting Check
         if (_isShooting)
         {
-            Vector3 shootOffset = new Vector3(1,0,1);
-            Vector3 shootAngle = this.transform.rotation * shootOffset;
-            GameObject newBullet = Instantiate(Bullet, this.transform.position + shootAngle, mainCamera.transform.rotation);
+            // RaycastHit hit;
+            // if (Physics.Raycast(mainCamera.transform.position, mainCamera.transform.forward, out hit)) {
+            //     Debug.Log(hit.point);
+            //     bulletAngle = Vector3.Angle(hit.point, transform.forward);
+            //     Debug.Log(bulletAngle);
+            // }
+
+            // Quaternion yoke = Quaternion.AngleAxis(bulletAngle + 300, Vector3.right);
+            // Debug.Log(yoke);
+            Vector3 shootOffset = new Vector3(0,0,1);
+            Vector3 shootAngle = mainCamera.transform.rotation * shootOffset;
+            GameObject newBullet = Instantiate(Bullet, bulletOrigin.transform.position + shootAngle, bulletOrigin.transform.rotation);
             //get Bullet's RB
             Rigidbody BulletRB = newBullet.GetComponent<Rigidbody>();
             //drive Bullet forward via its RB
             BulletRB.linearVelocity = this.transform.forward * BulletSpeed;
+
+            if (horseSound != null)
+            {
+                AudioSource.PlayClipAtPoint(horseSound, transform.position, volume);
+            }
         }
         _isShooting = false;
 
