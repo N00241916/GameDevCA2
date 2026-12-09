@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 300c99203731c86478fade5b8581b48e
+timeCreated: 1496781926
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 92422
+  packageName: Fidget Spinner - PBR
+  packageVersion: 1.0
+  assetPath: Assets/Fidget Spinner/Materials/White.mat
+  uploadId: 183817
