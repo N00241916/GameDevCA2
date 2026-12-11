@@ -21,9 +21,9 @@ public class HorseSpeak : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            if (GameManager._itemsCollected == 5){
-                mamaSaying.text = "Thank you so much!!! I'd reward you for bringing my little infant horse babies home but I'm really poor so...";
-            }
+            // if (GameManager._itemsCollected == 5){
+            //     mamaSaying.text = ;
+            // }
             mamaSpeak.SetActive(true);
         }
     }

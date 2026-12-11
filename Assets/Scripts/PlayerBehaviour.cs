@@ -19,6 +19,7 @@ public class PlayerBehaviour : MonoBehaviour
     Vector3 moveDirection;
 
     [SerializeField] AudioClip horseSound;
+    [SerializeField] AudioClip eleSound;
     [SerializeField] float volume = 1f;
 
     //jumping variables
@@ -42,6 +43,7 @@ public class PlayerBehaviour : MonoBehaviour
     [SerializeField] Transform bulletOrigin;
 
     private GameBehaviour _gameManager;
+    public GameObject YouLose;
 
     public int maxAmmo = 10;
     public int currentAmmo = 10;
@@ -86,7 +88,17 @@ void Start()
     {
         if (collision.gameObject.name == "Enemy")
         {
-            _gameManager.Health -= 1; // calls public Health var that triggers the GM setter 
+            if (_gameManager.Health <= 1)
+            {
+                Time.timeScale = 0f;
+                YouLose.SetActive(true);
+                Cursor.lockState = CursorLockMode.Confined;
+                Cursor.visible = true;
+            }
+            else
+            {
+                _gameManager.Health -= 1; // calls public Health var that triggers the GM setter
+            }
         }
     }
 
@@ -145,7 +157,17 @@ void Start()
 
                 if (horseSound != null)
                 {
-                    AudioSource.PlayClipAtPoint(horseSound, transform.position, volume);
+                    float audioChance = Random.Range(1, 30);
+                    Debug.Log(audioChance);
+                    if(audioChance == 6 || audioChance == 7)
+                    {
+                        AudioSource.PlayClipAtPoint(eleSound, transform.position, volume);
+                    }
+                    else
+                    {
+                        AudioSource.PlayClipAtPoint(horseSound, transform.position, volume/2);
+                    }
+                    
                 }
 
                 currentAmmo -= 1;

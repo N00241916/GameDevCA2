@@ -8,6 +8,7 @@ public class Teleport : MonoBehaviour
     public GameObject thePlayer;
     public static bool horsesCollected = false;
     [SerializeField] GameObject deniedText;
+    public GameObject rewardHorse;
 
     // Start is called before the first frame update
     void Start()
@@ -26,6 +27,10 @@ public class Teleport : MonoBehaviour
                 if (horsesCollected == true)
                 {
                     thePlayer.transform.position = teleportTarget.position;
+                    if(OldHorse.activeBool == false)
+                    {
+                        rewardHorse.SetActive(true);
+                    }
 
                     Debug.Log("Teleported to: " + teleportTarget.position);
                 }

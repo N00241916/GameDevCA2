@@ -8,7 +8,8 @@ using TMPro;
 public class GameBehaviour : MonoBehaviour
 {
     //Win Button
-    public Button WinButton;
+    public GameObject WinTube;
+    public TextMeshProUGUI mamaText;
 
     public int MaxItems = 5;
     //UI Textfields
@@ -22,7 +23,7 @@ public class GameBehaviour : MonoBehaviour
     private string _ItemBaseText;
     private string _HealthBaseText;
 
-    
+    public GameObject rewardHorse;
 
     public void Start()
     {
@@ -51,6 +52,13 @@ public class GameBehaviour : MonoBehaviour
                 Progress.SetActive(true);
                 ProgressText.text = "You found all the babies!! Return to Mama.";
                 Teleport.horsesCollected = true;
+                WinTube.SetActive(true);
+                mamaText.text = "Thank you so much!!! I'd reward you for bringing my little infant horse babies home but I'm really poor so...";
+                if(OldHorse.activeBool == false)
+                {
+                    rewardHorse.SetActive(true);
+                }
+                
                 // WinButton.gameObject.SetActive(true);
              } else
              {
