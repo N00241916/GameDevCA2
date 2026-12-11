@@ -2,6 +2,7 @@ using UnityEngine;
 using Unity.Cinemachine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.UI;
 
 public class PlayerBehaviour : MonoBehaviour
 {
@@ -37,13 +38,17 @@ public class PlayerBehaviour : MonoBehaviour
     public float BulletSpeed = 100f;
     private bool _isShooting;
 
-    public static float bulletAngle;
+    public float bulletAngle;
     [SerializeField] Transform bulletOrigin;
 
     private GameBehaviour _gameManager;
 
-
-
+    public int maxAmmo = 10;
+    public int currentAmmo = 10;
+    public bool isReloading = false;
+    [SerializeField] GameObject reloadUi; 
+    [SerializeField] Slider reloadSlider; 
+    private Coroutine reloadCoroutine;
 
 //a method that checks if player is grounded
 
@@ -128,27 +133,28 @@ void Start()
         //this is a shooting Check
         if (_isShooting)
         {
-            // RaycastHit hit;
-            // if (Physics.Raycast(mainCamera.transform.position, mainCamera.transform.forward, out hit)) {
-            //     Debug.Log(hit.point);
-            //     bulletAngle = Vector3.Angle(hit.point, transform.forward);
-            //     Debug.Log(bulletAngle);
-            // }
-
-            // Quaternion yoke = Quaternion.AngleAxis(bulletAngle + 300, Vector3.right);
-            // Debug.Log(yoke);
-            Vector3 shootOffset = new Vector3(0,0,1);
-            Vector3 shootAngle = mainCamera.transform.rotation * shootOffset;
-            GameObject newBullet = Instantiate(Bullet, bulletOrigin.transform.position + shootAngle, bulletOrigin.transform.rotation);
-            //get Bullet's RB
-            Rigidbody BulletRB = newBullet.GetComponent<Rigidbody>();
-            //drive Bullet forward via its RB
-            BulletRB.linearVelocity = this.transform.forward * BulletSpeed;
-
-            if (horseSound != null)
+            if(currentAmmo > 0)
             {
-                AudioSource.PlayClipAtPoint(horseSound, transform.position, volume);
+                Vector3 shootOffset = new Vector3(0,0,1);
+                Vector3 shootAngle = mainCamera.transform.rotation * shootOffset;
+                GameObject newBullet = Instantiate(Bullet, bulletOrigin.transform.position + shootAngle, Quaternion.Euler(0, bulletAngle, 0));
+                //get Bullet's RB
+                Rigidbody BulletRB = newBullet.GetComponent<Rigidbody>();
+                //drive Bullet forward via its RB
+                BulletRB.linearVelocity = shootAngle * BulletSpeed;
+
+                if (horseSound != null)
+                {
+                    AudioSource.PlayClipAtPoint(horseSound, transform.position, volume);
+                }
+
+                currentAmmo -= 1;
             }
+            else
+            {
+                StartReload();
+            }
+            
         }
         _isShooting = false;
 
@@ -165,6 +171,32 @@ void Start()
         _isShooting |= Mouse.current.leftButton.wasPressedThisFrame;
         
         
+    }
+
+    public void StartReload()
+    {
+        reloadCoroutine = StartCoroutine(Reload(30));
+    }
+
+    public void UpdateReloadBar(float currentValue, float maxValue)
+    {
+        reloadSlider.value = currentValue / maxValue;
+    }
+
+    public IEnumerator Reload(int reloadTime) //runs with StartCoroutine
+    {
+        if (isReloading)
+            yield break;
+        isReloading = true;
+        reloadUi.SetActive(true);
+        for (int i = 0; i <= reloadTime; i++)
+        {
+            yield return new WaitForSeconds(0.1f);
+            UpdateReloadBar(i, reloadTime);
+        }
+        currentAmmo = maxAmmo;
+        isReloading = false;
+        reloadUi.SetActive(false);
     }
 
 }
