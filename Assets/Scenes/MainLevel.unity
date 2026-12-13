@@ -8371,7 +8371,7 @@ MonoBehaviour:
   teleportTarget: {fileID: 2089214261}
   thePlayer: {fileID: 1353169118}
   deniedText: {fileID: 555611618}
-  rewardHorse: {fileID: 0}
+  rewardHorse: {fileID: 826309547}
 --- !u!65 &278530312
 BoxCollider:
   m_ObjectHideFlags: 0

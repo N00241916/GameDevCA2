@@ -128,12 +128,6 @@ void Start()
 
         _rb.MovePosition(_rb.position + movement * Time.fixedDeltaTime);
 
-        
-        //this moves and rotates the Player
-    //    Vector3 rotation = Vector3.up * _hInput;
-    //     Quaternion angleRot = Quaternion.Euler(rotation * Time.fixedDeltaTime);
-    //     _rb.MovePosition(this.transform.position + this.transform.forward * _vInput * Time.fixedDeltaTime);
-    //     _rb.MoveRotation(_rb.rotation * angleRot);
 
         //this makes the Player jump
         //with additonal GroundCheck 
