@@ -2,23 +2,28 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections;
 using TMPro;
 
 public class GameBehaviour : MonoBehaviour
 {
     //Win Button
-    public Button WinButton;
+    public GameObject WinTube;
+    public TextMeshProUGUI mamaText;
 
-    public int MaxItems = 4;
+    public int MaxItems = 5;
     //UI Textfields
     public TextMeshProUGUI HealthText, ItemText, ProgressText;
+    public GameObject Progress;
     
-    private int _itemsCollected = 0;
+    public int _itemsCollected = 0;
     private int _playerHP = 10;
 
     //base Text of textfields
     private string _ItemBaseText;
     private string _HealthBaseText;
+
+    public GameObject rewardHorse;
 
     public void Start()
     {
@@ -38,18 +43,26 @@ public class GameBehaviour : MonoBehaviour
         {
             //update private var via the value keyword
             _itemsCollected = value;
-            Debug.LogFormat("Items collected: {0}", _itemsCollected);
+            Debug.LogFormat("Horses collected: {0}", _itemsCollected);
 
             if ( _itemsCollected >= MaxItems )
              {
                 //Add Win condition here
-                Time.timeScale = 0f; // freeze the game
-
-                ProgressText.text = "You found all the items";
-                WinButton.gameObject.SetActive(true);
+                // Time.timeScale = 0f; // freeze the game
+                Progress.SetActive(true);
+                ProgressText.text = "You found all the babies!! Return to Mama.";
+                Teleport.horsesCollected = true;
+                WinTube.SetActive(true);
+                mamaText.text = "Thank you so much!!! I'd reward you for bringing my little infant horse babies home but I'm really poor so...";
+                if(OldHorse.activeBool == false)
+                {
+                    rewardHorse.SetActive(true);
+                }
+                
+                // WinButton.gameObject.SetActive(true);
              } else
              {
-                 ProgressText.text = "Items found. Only " + (MaxItems - _itemsCollected) +" left to go!";
+                //  ProgressText.text = "Horse found! Only " + (MaxItems - _itemsCollected) +" left to go!!!";
              }
 
                  UpdateText(ItemText, _ItemBaseText, Items);
@@ -76,7 +89,7 @@ public class GameBehaviour : MonoBehaviour
             //update private var via the value keyword
             _playerHP = value;
            UpdateText(HealthText, _HealthBaseText, Health);
-           Debug.LogFormat("PlayerHealth: {0}", Health);
+           Debug.LogFormat("Health: {0}", Health);
            
         }
 

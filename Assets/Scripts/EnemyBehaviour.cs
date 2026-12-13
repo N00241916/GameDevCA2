@@ -17,7 +17,10 @@ public class EnemyBehaviour : MonoBehaviour
     public Transform Player;
 
     //enemy Lives
-    private int _lives = 3;
+    private int _lives = 8;
+    public int maxLives = 8;
+
+    [SerializeField] private FloatingHealthBar healthBar;
 
     //Getter Setter for _lives
     public int EnemyLives
@@ -42,6 +45,9 @@ public class EnemyBehaviour : MonoBehaviour
         Player = GameObject.Find("Player").transform;
 
         _agent = GetComponent<NavMeshAgent>();
+
+        healthBar = GameObject.Find("HealthBar").GetComponentInChildren<FloatingHealthBar>();
+        healthBar.UpdateHealthBar(_lives, maxLives);
         
         InitializePatrolRoute();
         MoveToNextPatrolLocation();
@@ -56,6 +62,8 @@ public class EnemyBehaviour : MonoBehaviour
         {
             MoveToNextPatrolLocation();
         }
+
+        healthBar.UpdateHealthBar(_lives, maxLives);
     }
 
     void MoveToNextPatrolLocation()
@@ -96,6 +104,17 @@ public class EnemyBehaviour : MonoBehaviour
             MoveToNextPatrolLocation();
             Debug.Log("Player out of range, resume patrol");
         }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+
+        if (collision.gameObject.name == "Spinner(Clone)")
+
+            EnemyLives -= 1;
+
+            Debug.Log("Enemy Hit");
+
     }
 }
 
