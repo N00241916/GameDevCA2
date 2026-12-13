@@ -54,10 +54,10 @@ public class GameBehaviour : MonoBehaviour
                 Teleport.horsesCollected = true;
                 WinTube.SetActive(true);
                 mamaText.text = "Thank you so much!!! I'd reward you for bringing my little infant horse babies home but I'm really poor so...";
-                if(OldHorse.activeBool == false)
-                {
-                    rewardHorse.SetActive(true);
-                }
+                // if(OldHorse.activeBool == false)
+                // {
+                //     rewardHorse.SetActive(true);
+                // }
                 
                 // WinButton.gameObject.SetActive(true);
              } else
